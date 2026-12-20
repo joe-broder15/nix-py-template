@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# Nix / flake
+# ---------------------------------------------------------------------------
+# Output links created by `nix build`, `nix run`, `nix flake check`, etc.
+result
+result-*
+
+# direnv state directory. The `.envrc` file itself is intentionally tracked:
+# in a Nix project it normally just contains `use flake`.
+.direnv/
+
+# NOTE: flake.lock is intentionally tracked — it pins the flake inputs
+# (nixpkgs, pyproject-nix, uv2nix, ...) for reproducible builds.
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+# Byte-compiled / optimized files
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+
+# Distribution / packaging (uv build output, sdists, wheels)
+build/
+dist/
+*.egg-info/
+*.egg
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# uv
+# uv.lock is intentionally tracked: uv2nix reads it to build the Nix virtual
+# environments, so it must stay in version control.
+# .python-version is intentionally tracked too — uv and the flake's
+# interpreter selection both consult it.
+# .venv only appears from ad-hoc `uv sync` runs; the `nix develop` shell
+# provides its own virtualenv, so it must never be committed.
+.venv/
+
+# Test / coverage reports
+.tox/
+.nox/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+htmlcov/
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Ruff
+.ruff_cache/
+
+# Documentation builds
+docs/_build/
+/site
+
+# Local secrets / environment files
+.env
+env/
+venv/
+*.log
+
+# Editors (uncomment to ignore)
+# .vscode/
+# .idea/
+
+# OS
+.DS_Store
+Thumbs.db

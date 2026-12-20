@@ -1,0 +1,33 @@
+[project]
+name = "nix-py-template"
+version = "0.1.0"
+description = "Python package template built with Nix, uv, and uv2nix"
+readme = "README.md"
+authors = [
+    { name = "joe-broder15", email = "joe.broder@proton.me" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+nix-py-template = "nix_py_template.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.17.8",
+]
